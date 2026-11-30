@@ -22,7 +22,10 @@ const add = async (req, res, next) => {
     const user = new User(newUser);
     await user.save();
 
-    res.status(201).json({ success: true, user });
+    // Generate JWT token
+    const token = await user.generateAuthToken();
+
+    res.status(201).json({ success: true, user ,token});
   } catch (error) {
     next(new HttpError(error.message, 500));
   }
