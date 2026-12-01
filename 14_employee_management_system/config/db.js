@@ -1,0 +1,17 @@
+import mongoose from "mongoose";
+
+async function connectDB() {
+  try {
+    const connect = await mongoose.connect(
+      "mongodb://localhost:27017/empManagementSystem",
+    );
+
+    console.log("db connected");
+
+    return connect;
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+export default connectDB;
