@@ -1,0 +1,12 @@
+import mongoose from "mongoose";
+
+async function connectDB(){
+    try {
+        const connect = mongoose.connect(process.env.MONGO_URL);
+        console.log("connect DB");
+        return connect;
+    } catch (error) {
+        throw new Error(error.message);
+    }
+}
+export default connectDB;
